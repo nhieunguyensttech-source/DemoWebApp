@@ -1,0 +1,56 @@
+﻿@model IEnumerable<DemoWebApp.Models.User>
+
+@{
+    ViewData["Title"] = "Danh sách người dùng";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<p>
+    <a class="btn btn-primary" href="@Url.Action("Create")">+ Thêm mới</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Mã</th>
+            <th>Họ tên</th>
+            <th>Ngày sinh</th>
+            <th>Giới tính</th>
+            <th>Email</th>
+            <th>Điện thoại</th>
+            <th>Địa chỉ</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.FullName</td>
+                <td>@item.BirthDate?.ToString("dd/MM/yyyy")</td>
+                <td>@item.Gender</td>
+                <td>@item.Email</td>
+                <td>@item.Phone</td>
+                <td>@item.Address</td>
+                <td>
+                    <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", new { id = item.Id })">Sửa</a> |
+                    <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", new { id = item.Id })">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Phân trang -->
+<div>
+    Trang @ViewBag.CurrentPage / @ViewBag.TotalPages
+    <div>
+        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+        {
+            <a class="btn btn-outline-primary btn-sm @(i == ViewBag.CurrentPage ? "active" : "")"
+               href="@Url.Action("Index", new { page = i })">@i</a>
+        }
+    </div>
+</div>
